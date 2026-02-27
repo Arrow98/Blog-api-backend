@@ -6,6 +6,14 @@ const Comment = require("../../model/Comment");
 
 exports.createCommentValidator = [
   body("description").notEmpty().withMessage("description is required"),
+  body("parentComment")
+    .optional()
+    .custom((value) => {
+      if (value && !isValidObjectId(value)) {
+        throw new Error(`Invalid parentComment id format`);
+      }
+      return true;
+    }),
   body("post")
     .notEmpty()
     .withMessage("post is required")
@@ -22,6 +30,14 @@ exports.createCommentValidator = [
         throw new Error(`No post for this ${value}`);
       }
       req.post = post;
+
+      // Check if The parentComment is Found (if provided)
+      if (req.body.parentComment) {
+        const parent = await Comment.findById(req.body.parentComment);
+        if (!parent) {
+          throw new Error(`No parent comment for this id ${req.body.parentComment}`);
+        }
+      }
 
       return true;
     }),

@@ -26,6 +26,17 @@ exports.createComment = asyncHandler(async (req, res) => {
     { new: true }
   );
 
+  // if it's a reply, add it to the parent comment's replies array
+  if (req.body.parentComment) {
+    await Comment.findByIdAndUpdate(
+      req.body.parentComment,
+      {
+        $addToSet: { replies: comment._id },
+      },
+      { new: true }
+    );
+  }
+
   res.status(201).json({ data: comment });
 });
 

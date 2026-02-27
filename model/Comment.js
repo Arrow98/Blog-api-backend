@@ -17,6 +17,19 @@ const commentSchema = new mongoose.Schema(
       type: String,
       required: [true, "Comment description is required"],
     },
+
+    parentComment: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Comment",
+      default: null,
+    },
+
+    replies: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Comment",
+      },
+    ],
   },
   { timestamps: true }
 );

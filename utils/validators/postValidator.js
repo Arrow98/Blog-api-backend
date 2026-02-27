@@ -20,6 +20,9 @@ exports.createPostValidator = [
     .withMessage(
       "title length must be less than or equal to 1500 characters long"
     ),
+  body("content")
+    .optional()
+    .isString(),
   body("category")
     .notEmpty()
     .withMessage("category is not allowed to be empty")
@@ -62,6 +65,9 @@ exports.updatePostValidator = [
     .withMessage(
       "description length must be less than or equal to 600 characters long"
     ),
+  body("content")
+    .optional()
+    .isString(),
 
   validatorResult,
 ];
